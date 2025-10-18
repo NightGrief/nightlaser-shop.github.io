@@ -1,0 +1,1084 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NightLaser - Изделия на лазерном гравере</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c0c1d 0%, #1a1a2e 50%, #16213e 100%);
+            color: #e6e6e6;
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(76, 201, 240, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(67, 97, 238, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 40% 80%, rgba(247, 37, 133, 0.1) 0%, transparent 40%);
+            z-index: -1;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration, 5s) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        header {
+            background: rgba(10, 10, 30, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(76, 201, 240, 0.3);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #4cc9f0;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #4cc9f0; }
+            to { text-shadow: 0 0 20px #4cc9f0, 0 0 30px #4361ee; }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav li {
+            margin-left: 1.5rem;
+            position: relative;
+        }
+
+        nav a {
+            color: #b8c1ec;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        nav a:hover, nav a.active {
+            color: #fff;
+            background: rgba(76, 201, 240, 0.2);
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #4cc9f0;
+            transition: width 0.3s;
+            z-index: -1;
+        }
+
+        nav a:hover::before, nav a.active::before {
+            width: 100%;
+        }
+
+        .hero {
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: url('https://placehold.co/1920x1080/0f3460/ffffff?text=Night+Laser+Engraving') center/cover no-repeat;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(12, 12, 29, 0.9) 0%, rgba(22, 33, 62, 0.7) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #d1d1e0;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #4361ee, #3a0ca3);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 0.5rem;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.6);
+        }
+
+        .btn-support {
+            background: linear-gradient(45deg, #f72585, #b5179e);
+            box-shadow: 0 4px 15px rgba(247, 37, 133, 0.4);
+        }
+
+        .btn-support:hover {
+            box-shadow: 0 8px 20px rgba(247, 37, 133, 0.6);
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            background: rgba(255, 255, 255, 0.08);
+            color: #b8c1ec;
+            border: none;
+            padding: 12px 25px;
+            margin: 0.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .tab-button:hover {
+            background: rgba(76, 201, 240, 0.2);
+        }
+
+        .tab-button.active {
+            background: linear-gradient(45deg, #4361ee, #3a0ca3);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            padding: 5rem 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #4cc9f0;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #4361ee, #f72585);
+            border-radius: 2px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(76, 201, 240, 0.2);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: rgba(76, 201, 240, 0.5);
+        }
+
+        .product-img {
+            height: 200px;
+            background: linear-gradient(45deg, #1d3557, #4a4e69);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4cc9f0;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-img::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(76, 201, 240, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(45deg) translateX(-100%); }
+            100% { transform: rotate(45deg) translateX(100%); }
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .product-desc {
+            color: #ccc;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #4cc9f0;
+            margin-bottom: 1rem;
+        }
+
+        .collections {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .collection-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(67, 97, 238, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .collection-item:hover {
+            transform: scale(1.02);
+        }
+
+        .collection-img {
+            flex: 1;
+            height: 250px;
+            background: linear-gradient(45deg, #2d4059, #3a5f7a);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4cc9f0;
+            font-size: 2.5rem;
+            margin-right: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .collection-img::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(76, 201, 240, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 4s infinite;
+        }
+
+        .collection-info {
+            flex: 2;
+        }
+
+        .collection-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #4cc9f0;
+        }
+
+        .collection-desc {
+            color: #ccc;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .support-section {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .support-contact {
+            font-size: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .telegram-link {
+            display: inline-block;
+            background: linear-gradient(45deg, #0088cc, #0066aa);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 136, 204, 0.4);
+        }
+
+        .telegram-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 136, 204, 0.6);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(76, 201, 240, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: #4cc9f0;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #4cc9f0;
+        }
+
+        .feature-desc {
+            color: #ccc;
+        }
+
+        footer {
+            background: rgba(10, 10, 30, 0.95);
+            padding: 3rem 10%;
+            text-align: center;
+            border-top: 1px solid rgba(76, 201, 240, 0.3);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .footer-section h3 {
+            color: #4cc9f0;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #b8c1ec;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #4cc9f0;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: #4cc9f0;
+            margin: 0 1rem;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(76, 201, 240, 0.2);
+            color: #8d99ae;
+            font-size: 0.9rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: rgba(26, 26, 46, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            border: 1px solid #4361ee;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            color: #f72585;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .modal h3 {
+            color: #4cc9f0;
+            margin-bottom: 1rem;
+        }
+
+        .modal p {
+            margin-bottom: 1.5rem;
+            color: #ccc;
+        }
+
+        @media (max-width: 768px) {
+            .collection-item {
+                flex-direction: column;
+            }
+            
+            .collection-img {
+                margin-right: 0;
+                margin-bottom: 1.5rem;
+                width: 100%;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab-button {
+                margin: 0.25rem;
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <header>
+        <div class="logo">
+            <i>🌙</i>
+            <span>NightLaser</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home" class="active">Главная</a></li>
+                <li><a href="#products">Продукция</a></li>
+                <li><a href="#collections">Коллекции</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#support">Поддержка</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Изделия на лазерном гравере NightLaser</h1>
+            <p>Уникальные персонализированные изделия высокого качества, созданные в ночное время для вашего уникального стиля</p>
+            <a href="#products" class="btn">Каталог изделий</a>
+            <a href="#collections" class="btn">Коллекции</a>
+            <a href="https://t.me/ProtectilnRW" class="btn btn-support" target="_blank">Техподдержка</a>
+        </div>
+    </section>
+
+    <section id="products">
+        <h2 class="section-title">Наши изделия</h2>
+        
+        <div class="tabs">
+            <button class="tab-button active" data-tab="all">Все изделия</button>
+            <button class="tab-button" data-tab="gifts">Подарки</button>
+            <button class="tab-button" data-tab="decor">Декор</button>
+            <button class="tab-button" data-tab="business">Бизнес</button>
+        </div>
+        
+        <div id="tab-all" class="tab-content active">
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-img">🎁</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Персональные бокалы</h3>
+                        <p class="product-desc">Изготовление бокалов с гравировкой имени или даты</p>
+                        <div class="product-price">от 1200 ₽</div>
+                        <a href="#" class="btn">Заказать</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">🪵</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Деревянные таблички</h3>
+                        <p class="product-desc">Таблички для дома, офиса или магазина с индивидуальным дизайном</p>
+                        <div class="product-price">от 800 ₽</div>
+                        <a href="#" class="btn">Заказать</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">🗝️</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Именные ключницы</h3>
+                        <p class="product-desc">Удобные ключницы с гравировкой имени или надписи</p>
+                        <div class="product-price">от 950 ₽</div>
+                        <a href="#" class="btn">Заказать</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">🖼️</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Фото-гравюры</h3>
+                        <p class="product-desc">Изображения на дереве, акриле или фанере</p>
+                        <div class="product-price">от 1500 ₽</div>
+                        <a href="#" class="btn">Заказать</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">naments</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Настенные панно</h3>
+                        <p class="product-desc">Декоративные панно с уникальным дизайном</p>
+                        <div class="product-price">от 2000 ₽</div>
+                        <a href="#" class="btn">Заказать</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">💼</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Корпоративные сувениры</h3>
+                        <p class="product-desc">Брендированные изделия для бизнеса</p>
+                        <div class="product-price">от 500 ₽</div>
+                        <a href="#" class="btn">Заказать</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="tab-gifts" class="tab-content">
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-img">💝</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Свадебные бокалы</h3>
+                        <p class="product-desc">Персонализированные бокалы для молодоженов</p>
+                        <div class="product-price">от 1800 ₽</div>
+                        <a href="#" class="btn">Заказать</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">🎂</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Юбилейные таблички</h3>
+                        <p class="product-desc">Памятные таблички с датами и поздравлениями</p>
+                        <div class="product-price">от 1000 ₽</div>
+                        <a href="#" class="btn">Заказать</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="tab-decor" class="tab-content">
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-img">🏠</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Домашние таблички</h3>
+                        <p class="product-desc">Таблички с именами членов семьи</p>
+                        <div class="product-price">от 700 ₽</div>
+                        <a href="#" class="btn">Заказать</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">🌿</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Садовые таблички</h3>
+                        <p class="product-desc">Таблички для обозначения растений</p>
+                        <div class="product-price">от 600 ₽</div>
+                        <a href="#" class="btn">Заказать</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="tab-business" class="tab-content">
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-img">🏢</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Корпоративные таблички</h3>
+                        <p class="product-desc">Таблички для офисов и переговорных</p>
+                        <div class="product-price">от 900 ₽</div>
+                        <a href="#" class="btn">Заказать</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">🎁</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Промо-сувениры</h3>
+                        <p class="product-desc">Брендированные изделия для клиентов</p>
+                        <div class="product-price">от 400 ₽</div>
+                        <a href="#" class="btn">Заказать</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="collections" id="collections">
+        <h2 class="section-title">Коллекции</h2>
+        
+        <div class="collection-item">
+            <div class="collection-img">💝</div>
+            <div class="collection-info">
+                <h3 class="collection-title">Свадебная коллекция</h3>
+                <p class="collection-desc">Персонализированные бокалы, таблички, подставки для колец и другие элементы для вашего важного дня. Каждый элемент изготавливается с учетом ваших пожеланий и дизайна свадьбы.</p>
+                <a href="#" class="btn">Смотреть коллекцию</a>
+            </div>
+        </div>
+        
+        <div class="collection-item">
+            <div class="collection-img">🏠</div>
+            <div class="collection-info">
+                <h3 class="collection-title">Домашний декор</h3>
+                <p class="collection-desc">Уникальные элементы декора для дома: таблички с именами, цитатами, семейными фамилиями, деревянные картины и панно. Создайте уютное пространство с персональным подходом.</p>
+                <a href="#" class="btn">Смотреть коллекцию</a>
+            </div>
+        </div>
+        
+        <div class="collection-item">
+            <div class="collection-img">🎁</div>
+            <div class="collection-info">
+                <h3 class="collection-title">Подарочные наборы</h3>
+                <p class="collection-desc">Готовые комплекты для подарков: именные стаканы с подставками, наборы табличек, сувениры с гравировкой. Отличный выбор для любого праздника и повода.</p>
+                <a href="#" class="btn">Смотреть коллекцию</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">О нас</h2>
+        
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">Высокая точность</h3>
+                <p class="feature-desc">Наши лазерные граверы обеспечивают высокую точность обработки с детализацией до 0.1 мм</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3 class="feature-title">Индивидуальный дизайн</h3>
+                <p class="feature-desc">Мы создаем уникальные изделия по вашему эскизу или разрабатываем дизайн с нуля</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">⏱️</div>
+                <h3 class="feature-title">Быстрое выполнение</h3>
+                <p class="feature-desc">Большинство заказов выполняется в течение 1-3 дней, срочные заказы за 24 часа</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 3rem;">
+            <p style="font-size: 1.2rem; color: #d1d1e0; max-width: 800px; margin: 0 auto;">
+                Компания NightLaser специализируется на создании уникальных изделий на лазерном гравере с 2018 года. 
+                Мы работаем с различными материалами: дерево, фанера, акрил, кожа, картон и другие. 
+                Наши мастера создают изделия высокого качества, подходящие как для личного использования, так и для бизнеса.
+            </p>
+        </div>
+    </section>
+
+    <section class="support-section" id="support">
+        <h2 class="section-title">Техническая поддержка</h2>
+        <p class="support-contact">Для консультаций и технической поддержки обращайтесь в наш Telegram-канал:</p>
+        <p class="support-contact"><strong>@ProtectilnRW</strong></p>
+        <a href="https://t.me/ProtectilnRW" class="telegram-link" target="_blank">Перейти в Telegram</a>
+        <p style="margin-top: 2rem; color: #ccc;">Мы всегда готовы ответить на ваши вопросы и помочь с выбором изделия</p>
+    </section>
+
+    <section id="contacts">
+        <h2 class="section-title">Контакты</h2>
+        
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">📍</div>
+                <h3 class="feature-title">Адрес</h3>
+                <p class="feature-desc">г. Москва, ул. Ночная, д. 15, стр. 3</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📞</div>
+                <h3 class="feature-title">Телефон</h3>
+                <p class="feature-desc">+7 (495) 123-45-67</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">✉️</div>
+                <h3 class="feature-title">Email</h3>
+                <p class="feature-desc">info@nightlaser.ru</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Навигация</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#products">Продукция</a></li>
+                    <li><a href="#collections">Коллекции</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#support">Поддержка</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Категории</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Подарки</a></li>
+                    <li><a href="#">Декор</a></li>
+                    <li><a href="#">Бизнес-сувениры</a></li>
+                    <li><a href="#">Свадебные аксессуары</a></li>
+                    <li><a href="#">Домашние таблички</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <ul class="footer-links">
+                    <li>+7 (495) 123-45-67</li>
+                    <li>info@nightlaser.ru</li>
+                    <li>Telegram: @ProtectilnRW</li>
+                    <li>г. Москва, ул. Ночная, д. 15</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="social-links">
+            <a href="https://t.me/ProtectilnRW" target="_blank">📱</a>
+            <a href="#">📷</a>
+            <a href="#">💬</a>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2023 NightLaser. Все права защищены.</p>
+            <p>Высокое качество | Индивидуальный подход | Быстрое выполнение заказов</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <h3>Оформление заказа</h3>
+            <p>Для оформления заказа свяжитесь с нами через Telegram: @ProtectilnRW</p>
+            <p>Мы обсудим детали, сроки и стоимость изготовления изделия.</p>
+            <a href="https://t.me/ProtectilnRW" class="btn btn-support" target="_blank">Перейти в Telegram</a>
+        </div>
+    </div>
+
+    <script>
+        // Создание звезд на заднем плане
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 150;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Случайные позиции
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                
+                // Случайные размеры
+                const size = Math.random() * 3;
+                
+                // Случайные анимации
+                const duration = 2 + Math.random() * 8;
+                
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.setProperty('--duration', `${duration}s`);
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Переключение вкладок
+        function setupTabs() {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Удалить активный класс у всех кнопок
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    // Добавить активный класс к нажатой кнопке
+                    button.classList.add('active');
+                    
+                    // Скрыть все контенты вкладок
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Показать соответствующий контент
+                    const tabId = button.getAttribute('data-tab');
+                    document.getElementById(`tab-${tabId}`).classList.add('active');
+                });
+            });
+        }
+        
+        // Модальные окна
+        function setupModals() {
+            const modal = document.getElementById('orderModal');
+            const closeBtn = document.querySelector('.close-modal');
+            const orderBtns = document.querySelectorAll('.btn[href="#"]');
+            
+            orderBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    modal.style.display = 'flex';
+                });
+            });
+            
+            closeBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+            
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+        
+        // Плавная прокрутка
+        function setupSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Обновить активный элемент навигации
+                        document.querySelectorAll('nav a').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                    }
+                });
+            });
+        }
+        
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', () => {
+            createStars();
+            setupTabs();
+            setupModals();
+            setupSmoothScrolling();
+            
+            // Анимация для элементов при скролле
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.product-card, .collection-item, .feature-card').forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
+```
